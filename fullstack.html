@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full stack development | Priya Baral, CET138 ePortfolio</title>
+  <meta name="description" content="CET138 Full Stack Development ePortfolio by Priya Baral: Full stack development">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-fullstack">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-lg container">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul>
+    </div>
+  </nav>
+</header>
+<div class="page-head"><div class="container"><h1>Full stack development</h1><p class="lead">How the three layers of a web application work together, from a click in the browser to a row in the database.</p></div></div>
+<main id="main" class="container page-body">
+
+<section class="defbox">
+  <h2>Definition</h2>
+  <dl>
+    <dt>Formal definition</dt><dd>Full stack development is the practice of building both the client side (the front end) and the server side (the back end, including the database) of a web application.</dd>
+    <dt>In plain words</dt><dd>One developer who can build the whole app, from the button the user clicks to the data that gets stored.</dd>
+    <dt>Real-life comparison</dt><dd>A restaurant. The dining room is the front end, the kitchen is the back end and the pantry is the database. A full stack developer can work in all three.</dd>
+  </dl>
+</section>
+<section class="block">
+  <h2>What it means</h2>
+  <p>A <strong>full stack developer</strong> can work on every layer of a web application. The word "stack" means the layers sit on top of each other, and each layer only talks to the one next to it.</p>
+  <div class="tiers">
+    <div class="tier"><h3>Front end</h3><p>What the user sees. Runs in the browser. HTML, CSS, JavaScript.</p></div>
+    <div class="tier-arrow" aria-hidden="true">&harr;</div>
+    <div class="tier"><h3>Back end</h3><p>Runs on a server. Handles requests, rules, security and talks to the database.</p></div>
+    <div class="tier-arrow" aria-hidden="true">&harr;</div>
+    <div class="tier"><h3>Database</h3><p>Keeps data in tables so it is still there when the page is closed.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>The journey of one request</h2>
+  <p>Imagine a user adds a note to a to-do app. This is what happens.</p>
+  <ol class="steps">
+    <li>The user types a note and presses <em>Save</em>. JavaScript in the browser checks the box is not empty.</li>
+    <li>The browser sends an HTTP <code>POST</code> request to the server with the note as JSON.</li>
+    <li>The server finds the matching route and <strong>validates the data again</strong>.</li>
+    <li>The server runs a SQL command to store the note in the database.</li>
+    <li>The database confirms, and the server replies with a status code such as <code>201 Created</code>.</li>
+    <li>The browser reads the reply and updates the list on screen.</li>
+  </ol>
+  <h3>What the request and reply look like</h3>
+  <div class="row g-3">
+    <div class="col-md-6"><p class="mini">Request from the browser</p><pre class="code "><code>POST /notes HTTP/1.1
+Content-Type: application/json
+
+{ "text": "Buy milk" }</code></pre></div>
+    <div class="col-md-6"><p class="mini">Reply from the server</p><pre class="code "><code>HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "id": 7, "text": "Buy milk" }</code></pre></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Why check input twice?</h2>
+  <p>Front-end checks give instant feedback. Back-end checks protect the system. Anyone can skip the browser and send a request directly, so the server can never trust what it receives.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th></th><th>Front-end check</th><th>Back-end check</th></tr></thead>
+    <tbody>
+      <tr><th>Purpose</th><td>Help the user fix mistakes quickly</td><td>Keep the data and system safe</td></tr>
+      <tr><th>Can be bypassed?</th><td>Yes</td><td>No</td></tr>
+      <tr><th>Example</th><td>"Please enter an email address"</td><td>Reject a note that is 10,000 characters long</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>Common tools at each layer</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Layer</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Front end</td><td>HTML, CSS, JavaScript, Bootstrap, React</td></tr>
+      <tr><td>Back end</td><td>Node.js with Express, PHP, Python with Flask or Django</td></tr>
+      <tr><td>Database</td><td>MySQL, PostgreSQL, SQLite, MongoDB</td></tr>
+      <tr><td>Tools</td><td>Git, a code editor, browser developer tools, Postman</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="block"><h2>Demo</h2><div class="demo"><h3>Try it: follow a request through the stack</h3><p class="demo-note">This page has no real server. A small JavaScript function plays the back end and the browser's <code>localStorage</code> plays the database. The steps are the same as in a real app.</p>
+<form id="noteForm" class="row g-2" novalidate>
+  <div class="col-sm-9">
+    <label for="noteText" class="visually-hidden">Note text</label>
+    <input id="noteText" class="form-control" maxlength="60" placeholder="Type a short note, e.g. Buy milk">
+    <div class="invalid-feedback">The "server" rejected an empty note.</div>
+  </div>
+  <div class="col-sm-3 d-grid"><button class="btn btn-accent">Send (POST)</button></div>
+</form>
+<div class="row g-3 mt-1">
+  <div class="col-lg-6"><h4 class="mini">Request log</h4><ol id="flowLog" class="flowlog" aria-live="polite"><li class="muted">Nothing yet. Send a note.</li></ol></div>
+  <div class="col-lg-6"><h4 class="mini">Rows in the "database" (use Delete to send a DELETE request)</h4><ul id="noteList" class="notelist"></ul><button id="clearNotes" class="btn btn-sm btn-outline-secondary mt-2" type="button">Clear all notes</button></div>
+</div></div>
+<details class="how" open><summary>How this demo works</summary>
+<p>When you submit, JavaScript calls a function called <code>fakeServer.post()</code>. It validates the text, creates a row with an id, saves it, and returns a status code. The page then redraws the list from the saved rows. In a real project the same <code>fetch()</code> call would go to an Express or PHP server, which would run SQL such as <code>INSERT INTO notes (text) VALUES (?)</code>.</p>
+<p>The request log shows the same six steps as "The journey of one request" above. Try sending an empty note: the fake server replies <code>400 Bad Request</code> and nothing is saved, which shows why the back end validates data again. Press Delete on a row to send a <code>DELETE /notes/id</code> request, which removes it. Reload the page and the notes are still there because they are stored in <code>localStorage</code>, which demonstrates persistence.</p></details></section>
+
+<section class="block">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>Trusting the browser's validation and skipping it on the server.</li>
+    <li>Putting secrets such as passwords or API keys in front-end code, which anyone can read.</li>
+    <li>Mixing database code into the code that draws the page, which makes both hard to change.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>A to-do app at each layer</h2>
+  <p>The same feature, "show my notes", written once for each layer.</p>
+  <h3>Front end (HTML and JavaScript)</h3><pre class="code"><code>&lt;ul id="notes"&gt;&lt;/ul&gt;
+&lt;script&gt;
+  fetch("/notes")
+    .then(res =&gt; res.json())
+    .then(rows =&gt; {
+      for (const row of rows) {
+        const li = document.createElement("li");
+        li.textContent = row.text;
+        document.getElementById("notes").appendChild(li);
+      }
+    });
+&lt;/script&gt;</code></pre>
+  <h3>Back end (Node.js with Express)</h3><pre class="code"><code>app.get("/notes", (req, res) =&gt; {
+  db.all("SELECT id, text FROM notes", (err, rows) =&gt; {
+    if (err) return res.status(500).json({ error: "Database error" });
+    res.json(rows);          // sends JSON back to the browser
+  });
+});</code></pre>
+  <h3>Database (SQL)</h3><pre class="code"><code>CREATE TABLE notes (
+  id   INTEGER PRIMARY KEY,
+  text VARCHAR(60) NOT NULL
+);
+
+INSERT INTO notes (text) VALUES ('Buy milk');
+SELECT id, text FROM notes;</code></pre>
+</section>
+
+<section class="block">
+  <h2>Languages used across the stack</h2>
+  <p>No single language does everything. Each one has a job.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Language</th><th>Job</th><th>Example line</th></tr></thead>
+    <tbody>
+      <tr><td>HTML</td><td>Page structure</td><td><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></td></tr>
+      <tr><td>CSS</td><td>Appearance and layout</td><td><code>h1 { color: teal; }</code></td></tr>
+      <tr><td>JavaScript</td><td>Behaviour in the browser, and on the server with Node.js</td><td><code>alert("Hi");</code></td></tr>
+      <tr><td>SQL</td><td>Asking a database for data</td><td><code>SELECT * FROM notes;</code></td></tr>
+      <tr><td>PHP</td><td>Server-side pages and logic</td><td><code>echo "Hello";</code></td></tr>
+      <tr><td>Python</td><td>Server-side logic (Flask, Django), scripts, data work</td><td><code>print("Hello")</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>HTTP methods and status codes</h2>
+  <p>The <strong>method</strong> says what the browser wants to do. The <strong>status code</strong> says how it went.</p>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="table-responsive"><table class="table">
+      <thead><tr><th>Method</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td>Read data</td><td><code>GET /notes</code></td></tr>
+        <tr><td><code>POST</code></td><td>Create data</td><td><code>POST /notes</code></td></tr>
+        <tr><td><code>PUT</code></td><td>Replace or update data</td><td><code>PUT /notes/7</code></td></tr>
+        <tr><td><code>DELETE</code></td><td>Remove data</td><td><code>DELETE /notes/7</code></td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="col-lg-6"><div class="table-responsive"><table class="table">
+      <thead><tr><th>Code</th><th>Meaning</th><th>When you see it</th></tr></thead>
+      <tbody>
+        <tr><td><code>200</code></td><td>OK</td><td>A normal successful reply</td></tr>
+        <tr><td><code>201</code></td><td>Created</td><td>A new item was saved</td></tr>
+        <tr><td><code>400</code></td><td>Bad Request</td><td>The data sent was invalid</td></tr>
+        <tr><td><code>404</code></td><td>Not Found</td><td>The URL does not exist</td></tr>
+        <tr><td><code>500</code></td><td>Server Error</td><td>The server code crashed</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Client and server</h3><p>The <strong>client</strong> asks for things (usually a browser). The <strong>server</strong> answers. Example: your browser (client) asks a school server for the timetable page.</p></div></div><div class="col-md-6"><div class="note"><h3>API</h3><p>A set of URLs a program can call to get or change data. Example: <code>GET /notes</code> returns all notes as JSON.</p></div></div><div class="col-md-6"><div class="note"><h3>Route</h3><p>A URL pattern the server recognises and the code that handles it. Example: <code>/notes/7</code> is handled by the code that finds note 7.</p></div></div><div class="col-md-6"><div class="note"><h3>Persistence</h3><p>Data that is still there after the page closes or the server restarts. Example: rows in a database are persistent; a JavaScript variable is not.</p></div></div></div></section>
+<section class="block"><h2>My reflection</h2><div class="note"><p>This page shows what happens after a click and after a row has been saved. Since it's a static site, it cannot have a real server, so I created a small JavaScript function to act as a server and used <code>localStorage</code> as the database. If an empty note is sent, the server returns a 400 error. This shows that the server must check the data too, because checking in the browser is not enough. Next, I would connect it to a real Express server.</p></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>What does the word "stack" mean?</summary><p>The layers (front end, back end, database) are stacked, and each one talks to the layer next to it.</p></details><details class="qa"><summary>Why must the server validate input even if the browser already did?</summary><p>Browser checks can be bypassed by sending a request directly, so the server cannot trust the data.</p></details><details class="qa"><summary>What does the status code 201 mean?</summary><p>Created: the request worked and a new item was stored.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="index.html"><small>Previous</small><span>Home</span></a><a class="pager-link text-end" href="html.html"><small>Next</small><span>HTML</span></a></nav>
+</main>
+<footer class="site-foot"><div class="container">&copy; 2026 Priya Baral. CET138 Full Stack Development, Assessment 1.</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

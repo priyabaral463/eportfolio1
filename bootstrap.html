@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap | Priya Baral, CET138 ePortfolio</title>
+  <meta name="description" content="CET138 Full Stack Development ePortfolio by Priya Baral: Bootstrap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-bootstrap">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-lg container">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul>
+    </div>
+  </nav>
+</header>
+<div class="page-head"><div class="container"><h1>Bootstrap</h1><p class="lead">A framework of ready-made classes and components for fast, responsive layouts.</p></div></div>
+<main id="main" class="container page-body">
+
+<section class="defbox">
+  <h2>Definition</h2>
+  <dl>
+    <dt>Formal definition</dt><dd>Bootstrap is an open-source front-end framework that provides a responsive grid system, ready-made components and utility classes written in CSS and JavaScript.</dd>
+    <dt>In plain words</dt><dd>A toolbox of ready-made parts, so you do not have to build buttons, menus and layouts from scratch.</dd>
+    <dt>Real-life comparison</dt><dd>Flat-pack furniture. It arrives with the parts and instructions and goes together quickly, but you can build something more unique if you make every piece yourself.</dd>
+  </dl>
+</section>
+<section class="block">
+  <h2>What it is</h2>
+  <p><strong>Bootstrap</strong> is a CSS and JavaScript framework made of ready-made classes and components. This whole site, including the navigation bar and the layout, is built with real Bootstrap 5.3. It saves time and gives consistent, <strong>mobile-first responsive</strong> results.</p>
+  <h3>How to add it</h3><pre class="code "><code>&lt;link href="vendor/bootstrap.min.css" rel="stylesheet"&gt;
+...
+&lt;script src="vendor/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+  <p>The CSS file goes in the <code>&lt;head&gt;</code>. The JavaScript bundle goes at the end of the <code>&lt;body&gt;</code>. It is needed for modals, accordions and the mobile menu.</p>
+</section>
+
+<section class="block">
+  <h2>Breakpoints</h2>
+  <p>A class such as <code>col-md-6</code> applies from that screen width upward.</p>
+  <div class="table-responsive"><table class="table table-bordered text-center">
+    <thead><tr><th>Prefix</th><th>xs</th><th>sm</th><th>md</th><th>lg</th><th>xl</th><th>xxl</th></tr></thead>
+    <tbody><tr><th>Min width</th><td>under 576</td><td>576</td><td>768</td><td>992</td><td>1200</td><td>1400</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>The 12-column grid</h2>
+  <p>Every <code>row</code> is split into 12 equal columns. Columns in one row add up to 12. If they add up to more, the extra ones wrap to the next line.</p>
+<div class="demo"><h3>Try it: pick a layout</h3><p class="demo-note">This uses real <code>row</code> and <code>col-md-*</code> classes. Make your window narrower than 768px and the columns stack.</p>
+<div class="btn-group flex-wrap mb-3" role="group" aria-label="Layouts" id="gridBtns">
+  <button type="button" class="btn btn-outline-dark btn-sm active" data-l="4,4,4">4 + 4 + 4</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="8,4">8 + 4</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="3,6,3">3 + 6 + 3</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="6,6">6 + 6</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="3,3,3,3">3 &times; 4</button>
+</div>
+<div id="gridOut" class="row g-2 grid-live"></div>
+<pre class="code mt-3 mb-0"><code id="gridCode"></code></pre></div>
+<details class="how" open><summary>How this demo works</summary><p>Each button holds a list of column sizes, for example <code>4,4,4</code>. When you click it, JavaScript builds one <code>&lt;div class="col-md-N"&gt;</code> for every number and places them inside a Bootstrap <code>row</code>. The sizes in a row add up to 12, so <code>8 + 4</code> gives one wide and one narrow column. The code box underneath shows the exact HTML you would write. Because the classes use <code>md</code>, the columns sit side by side from 768px upward and stack on top of each other on smaller screens. Resize the window to see it.</p></details>
+</section>
+
+<section class="block">
+  <h2>Utility classes</h2>
+  <p>Small classes that do one job each. You combine them in the HTML instead of writing new CSS.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>m-3</code>, <code>mt-2</code>, <code>px-4</code></td><td>Margin and padding. The number is a size from 0 to 5.</td></tr>
+      <tr><td><code>d-flex</code>, <code>justify-content-between</code></td><td>Flexbox without writing CSS.</td></tr>
+      <tr><td><code>text-center</code>, <code>fw-bold</code></td><td>Text alignment and weight.</td></tr>
+      <tr><td><code>d-none d-md-block</code></td><td>Hide on small screens, show from medium upward.</td></tr>
+      <tr><td><code>rounded</code>, <code>border</code>, <code>shadow-sm</code></td><td>Corners, borders and shadows.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>Utility classes in action</h2>
+  <div class="demo"><h3>Try it: style a box with utilities only</h3><p class="demo-note">No custom CSS is written here. Every change is a Bootstrap class added to the box.</p>
+  <div class="row g-3">
+    <div class="col-md-5">
+      <div class="row g-2">
+        <div class="col-6"><label class="form-label small mb-0" for="utPad">Padding</label><select id="utPad" class="form-select form-select-sm"><option value="p-1">p-1</option><option value="p-3" selected>p-3</option><option value="p-5">p-5</option></select></div>
+        <div class="col-6"><label class="form-label small mb-0" for="utRound">Corners</label><select id="utRound" class="form-select form-select-sm"><option value="">square</option><option value="rounded" selected>rounded</option><option value="rounded-pill">rounded-pill</option></select></div>
+        <div class="col-6"><label class="form-label small mb-0" for="utShadow">Shadow</label><select id="utShadow" class="form-select form-select-sm"><option value="">none</option><option value="shadow-sm" selected>shadow-sm</option><option value="shadow-lg">shadow-lg</option></select></div>
+        <div class="col-6"><label class="form-label small mb-0" for="utBg">Colour</label><select id="utBg" class="form-select form-select-sm"><option value="text-bg-primary">primary</option><option value="text-bg-success">success</option><option value="text-bg-warning" selected>warning</option><option value="text-bg-dark">dark</option></select></div>
+        <div class="col-12"><label class="form-label small mb-0" for="utAlign">Text alignment</label><select id="utAlign" class="form-select form-select-sm"><option value="text-start">text-start</option><option value="text-center" selected>text-center</option><option value="text-end">text-end</option></select></div>
+      </div>
+    </div>
+    <div class="col-md-7"><div id="utBox">Utility classes</div></div>
+  </div>
+  <pre class="code mt-3 mb-0"><code id="utCode"></code></pre></div>
+  <details class="how" open><summary>How this demo works</summary><p>Each drop-down holds a Bootstrap class name. When you change one, JavaScript joins all the chosen classes into a single string, sets it as the box's <code>class</code> attribute and prints the matching HTML. Padding (<code>p-*</code>), corners (<code>rounded</code>), shadows (<code>shadow-*</code>), colours (<code>text-bg-*</code>) and alignment (<code>text-*</code>) each do one job, and combining them gives a finished look without writing any CSS.</p></details>
+</section>
+
+<section class="block">
+  <h2>Components</h2>
+  <p>Buttons, alerts, cards, modals and accordions all come ready-made. These ones are live.</p>
+<div class="demo"><h3>Try it: real Bootstrap components</h3>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <h4 class="mini">Buttons, badge and alert</h4>
+    <div class="d-flex flex-wrap gap-2 mb-2">
+      <button class="btn btn-primary btn-sm">Primary</button>
+      <button class="btn btn-outline-secondary btn-sm">Outline</button>
+      <button class="btn btn-success btn-sm">Success</button>
+      <span class="badge text-bg-warning align-self-center">Badge</span>
+    </div>
+    <div class="alert alert-info alert-dismissible fade show py-2" role="alert">Dismiss me. This uses Bootstrap's JavaScript.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+    <h4 class="mini mt-3">Modal</h4>
+    <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#demoModal">Open modal</button>
+  </div>
+  <div class="col-lg-6">
+    <h4 class="mini">Card</h4>
+    <div class="card mb-3"><div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text small">A card groups content with padding, border and rounded corners, all from classes.</p>
+      <a href="bootstrap.html" class="btn btn-sm btn-dark">Go somewhere</a>
+    </div></div>
+    <h4 class="mini">Accordion</h4>
+    <div class="accordion" id="acc">
+      <div class="accordion-item"><h5 class="accordion-header"><button class="accordion-button py-2" type="button" data-bs-toggle="collapse" data-bs-target="#a1">Why use a grid?</button></h5>
+        <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#acc"><div class="accordion-body small">It gives predictable, responsive layouts without writing media queries by hand.</div></div></div>
+      <div class="accordion-item"><h5 class="accordion-header"><button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#a2">What is mobile first?</button></h5>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body small">Base styles target small screens. Classes like <code>-md</code> and <code>-lg</code> add changes for wider ones.</div></div></div>
+    </div>
+  </div>
+</div></div>
+  <details class="how" open><summary>How these components work</summary><p>None of these need custom JavaScript. Bootstrap's script reads <code>data-bs-*</code> attributes in the HTML. <code>data-bs-dismiss="alert"</code> closes the alert. <code>data-bs-toggle="modal"</code> with <code>data-bs-target="#demoModal"</code> opens the modal with that id. The accordion uses <code>data-bs-toggle="collapse"</code> and <code>data-bs-parent</code> so only one panel is open at a time. The buttons, badge and card get their look entirely from classes such as <code>btn btn-primary</code>, <code>badge</code> and <code>card-body</code>.</p></details>
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="demoModalLabel">A Bootstrap modal</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">Opened with only data attributes: <code>data-bs-toggle="modal"</code> and <code>data-bs-target</code>. No custom JavaScript needed.</div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Bootstrap compared with plain CSS</h2>
+  <div class="row g-3">
+    <div class="col-md-6"><p class="mini">Bootstrap</p><pre class="code "><code>&lt;div class="d-flex justify-content-between
+     align-items-center p-3 border rounded"&gt;
+  ...
+&lt;/div&gt;</code></pre></div>
+    <div class="col-md-6"><p class="mini">Plain CSS</p><pre class="code "><code>.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: .375rem;
+}</code></pre></div>
+  </div>
+  <div class="table-responsive mt-3"><table class="table">
+    <thead><tr><th>Strengths</th><th>Weaknesses</th></tr></thead>
+    <tbody><tr>
+      <td><ul class="mb-0"><li>Fast to build with</li><li>Consistent, tested components</li><li>Responsive by default</li><li>Good accessibility support</li></ul></td>
+      <td><ul class="mb-0"><li>Sites can look alike</li><li>Long class lists in the HTML</li><li>Unused CSS is still downloaded</li><li>Harder to fight when you want something very different</li></ul></td>
+    </tr></tbody>
+  </table></div>
+  <p>To customise Bootstrap, load your own <code>style.css</code> <em>after</em> it, so your rules win ties. That is how this site changes the button colour and the fonts.</p>
+</section>
+
+<section class="block">
+  <h2>More examples</h2>
+  <h3>A responsive navigation bar</h3><pre class="code"><code>&lt;nav class="navbar navbar-expand-lg bg-dark navbar-dark"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;My Site&lt;/a&gt;
+    &lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="collapse navbar-collapse" id="menu"&gt;
+      &lt;ul class="navbar-nav ms-auto"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+  <p>This is the same navigation bar used at the top of this site. It becomes a menu button below 992px.</p>
+  <h3>A responsive grid of cards</h3><pre class="code"><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card card-body"&gt;One&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card card-body"&gt;Two&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card card-body"&gt;Three&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p>One column on phones, two on tablets, three on desktops. The <code>g-3</code> class adds the gap between them.</p>
+  <h3>A styled form</h3><pre class="code"><code>&lt;form&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+    &lt;input type="email" class="form-control" id="email"&gt;
+  &lt;/div&gt;
+  &lt;button class="btn btn-primary"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</section>
+
+<section class="block">
+  <h2>Button and colour classes</h2>
+  <p>Bootstrap uses a fixed set of colour names across its components.</p>
+  <div class="d-flex flex-wrap gap-2 mb-2">
+    <span class="btn btn-primary btn-sm">primary</span><span class="btn btn-secondary btn-sm">secondary</span><span class="btn btn-success btn-sm">success</span>
+    <span class="btn btn-danger btn-sm">danger</span><span class="btn btn-warning btn-sm">warning</span><span class="btn btn-info btn-sm">info</span><span class="btn btn-dark btn-sm">dark</span>
+  </div>
+  <pre class="code"><code>&lt;button class="btn btn-success"&gt;Save&lt;/button&gt;
+&lt;button class="btn btn-outline-danger btn-sm"&gt;Delete&lt;/button&gt;
+&lt;div class="alert alert-warning"&gt;Check your input.&lt;/div&gt;</code></pre>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Container</h3><p>Wraps page content and sets its width. <code>.container</code> has a fixed max width at each breakpoint; <code>.container-fluid</code> is always full width.</p></div></div><div class="col-md-6"><div class="note"><h3>Gutter</h3><p>The space between columns, set with classes like <code>g-3</code> (all sides) or <code>gx-2</code> (sideways only).</p></div></div><div class="col-md-6"><div class="note"><h3>Utility class</h3><p>A class that does one small job. Example: <code>text-center</code> only centres text.</p></div></div><div class="col-md-6"><div class="note"><h3>Component</h3><p>A ready-made interface part with its own classes. Examples: card, modal, accordion, navbar.</p></div></div></div></section>
+<section class="block"><h2>My reflection</h2><div class="note"><p>This site uses Bootstrap, so the page is a working example. The grid demo creates real column classes like <code>col-md-*</code>, and the utility playground styles a box with classes only. Bootstrap is fast to use, but the class lists can get long, so I wrote a little CSS of my own. Next, I would change the theme using Sass variables.</p></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>How many columns does the Bootstrap grid have?</summary><p>Twelve. The columns in one row should add up to 12.</p></details><details class="qa"><summary>What does <code>col-md-6</code> mean?</summary><p>Take 6 of 12 columns (half the row) from the medium breakpoint (768px) upward. Below that, the column takes the full width.</p></details><details class="qa"><summary>Why is the Bootstrap JavaScript file needed?</summary><p>Components such as modals, accordions and the collapsing mobile menu depend on it.</p></details><details class="qa"><summary>Name one downside of using a framework.</summary><p>For example: sites can look alike, class lists get long, or unused CSS is still downloaded.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="css.html"><small>Previous</small><span>CSS</span></a><a class="pager-link text-end" href="javascript.html"><small>Next</small><span>JavaScript</span></a></nav>
+</main>
+<footer class="site-foot"><div class="container">&copy; 2026 Priya Baral. CET138 Full Stack Development, Assessment 1.</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML | Priya Baral, CET138 ePortfolio</title>
+  <meta name="description" content="CET138 Full Stack Development ePortfolio by Priya Baral: HTML">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-html">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-lg container">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul>
+    </div>
+  </nav>
+</header>
+<div class="page-head"><div class="container"><h1>HTML</h1><p class="lead">Structure and meaning: the skeleton every web page is built on.</p></div></div>
+<main id="main" class="container page-body">
+
+<section class="defbox">
+  <h2>Definition</h2>
+  <dl>
+    <dt>Formal definition</dt><dd>HTML (HyperText Markup Language) is the standard markup language for describing the structure and content of a web page using elements written as tags.</dd>
+    <dt>In plain words</dt><dd>HTML tells the browser what each piece of content <em>is</em>: a heading, a paragraph, a link, an image or a form.</dd>
+    <dt>Real-life comparison</dt><dd>The frame and rooms of a house before any paint or furniture. It decides what is there, not how it looks.</dd>
+  </dl>
+</section>
+<section class="block">
+  <h2>What it is</h2>
+  <p>HTML (HyperText Markup Language) describes the <strong>structure and meaning</strong> of a page. The browser reads the markup and builds the <strong>DOM</strong>, a tree of objects that CSS can style and JavaScript can change. Good HTML uses an element for what it <em>means</em>, such as <code>&lt;nav&gt;</code> for navigation, not just for how it looks.</p>
+  <h3>Anatomy of an element</h3><pre class="code "><code>&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;MDN&lt;/a&gt;
+ ^tag  ^attribute (name="value")                              ^content ^closing tag</code></pre>
+</section>
+
+<section class="block">
+  <h2>The skeleton of a page</h2>
+  <p>Every HTML page starts from the same template.</p><pre class="code "><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Page title&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;main&gt;...&lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <p>The <code>&lt;head&gt;</code> holds information about the page. The <code>&lt;body&gt;</code> holds what the user sees.</p>
+</section>
+
+<section class="block">
+  <h2>Semantic elements</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Element</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;header&gt;</code></td><td>Introductory content or the top of a page or section</td></tr>
+      <tr><td><code>&lt;nav&gt;</code></td><td>A group of navigation links</td></tr>
+      <tr><td><code>&lt;main&gt;</code></td><td>The main content, once per page</td></tr>
+      <tr><td><code>&lt;article&gt;</code></td><td>A self-contained piece, such as a blog post</td></tr>
+      <tr><td><code>&lt;section&gt;</code></td><td>A themed group of content, usually with a heading</td></tr>
+      <tr><td><code>&lt;aside&gt;</code></td><td>Related but secondary content, such as a sidebar</td></tr>
+      <tr><td><code>&lt;footer&gt;</code></td><td>Closing information, such as copyright</td></tr>
+    </tbody>
+  </table></div>
+  <p>Why bother? Screen readers can jump between these regions, search engines understand the page better, and the code is easier to read.</p>
+</section>
+<section class="block"><h2>Demo: the page map</h2><div class="demo"><h3>Try it: click a region</h3>
+<div class="pagemap">
+  <button class="pm pm-header" data-tag="header">&lt;header&gt;</button>
+  <button class="pm pm-nav" data-tag="nav">&lt;nav&gt;</button>
+  <div class="pm-main">
+    <button class="pm pm-article" data-tag="article">&lt;article&gt;</button>
+    <button class="pm pm-aside" data-tag="aside">&lt;aside&gt;</button>
+  </div>
+  <button class="pm pm-footer" data-tag="footer">&lt;footer&gt;</button>
+</div>
+<div id="pmInfo" class="infobox" aria-live="polite">Pick a region above.</div></div>
+<details class="how" open><summary>How this demo works</summary><p>The grey blocks are laid out like a real page: <code>&lt;header&gt;</code> and <code>&lt;nav&gt;</code> on top, an <code>&lt;article&gt;</code> and <code>&lt;aside&gt;</code> side by side in the middle, and a <code>&lt;footer&gt;</code> at the bottom. Each block is a button that carries its tag name in a <code>data-tag</code> attribute. When you click one, JavaScript reads that attribute, looks up the matching explanation and prints it in the box below. It shows that each semantic element has a specific job, which is what makes a page easier for screen readers and search engines to understand.</p></details></section>
+<section class="block">
+  <h2>Everyday elements</h2>
+  <div class="row g-3">
+    <div class="col-lg-6"><p class="mini">Markup</p><pre class="code "><code>&lt;h2&gt;Module results&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;CSS&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;Plan&lt;/li&gt;&lt;li&gt;Build&lt;/li&gt;&lt;/ol&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Topic&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;Done&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;img src="chart.png" alt="Bar chart of progress"&gt;
+&lt;a href="css.html"&gt;Go to CSS&lt;/a&gt;</code></pre></div>
+    <div class="col-lg-6"><p class="mini">Result</p>
+      <div class="rendered">
+        <h4>Module results</h4>
+        <ul><li>HTML</li><li><strong>CSS</strong></li></ul>
+        <ol><li>Plan</li><li>Build</li></ol>
+        <table><tr><th>Topic</th><th>Status</th></tr><tr><td>HTML</td><td>Done</td></tr></table>
+        <p class="mt-2 mb-0"><a href="css.html">Go to CSS</a></p>
+      </div>
+    </div>
+  </div>
+  <details class="how" open><summary>How this example works</summary><p>The left column is the HTML source and the right column is the same code rendered by the browser, so you can match each tag to what it produces. <code>&lt;h2&gt;</code> is a heading, <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code> are bulleted and numbered lists, <code>&lt;strong&gt;</code> marks important text, <code>&lt;table&gt;</code> holds rows (<code>&lt;tr&gt;</code>) of header (<code>&lt;th&gt;</code>) and data (<code>&lt;td&gt;</code>) cells, and <code>&lt;a href&gt;</code> makes a link.</p></details>
+</section>
+<section class="block"><h2>Write your own HTML</h2><p>The best way to learn HTML is to write it and see what the browser does with it.</p>
+<div class="demo"><h3>Try it: a live HTML editor</h3>
+<div class="row g-3">
+  <div class="col-lg-6"><label for="liveHtml" class="form-label small mb-1">Edit the HTML</label>
+    <textarea id="liveHtml" class="form-control code-input" rows="9" spellcheck="false">&lt;h2&gt;My trip&lt;/h2&gt;
+&lt;p&gt;I visited &lt;strong&gt;three&lt;/strong&gt; cities:&lt;/p&gt;
+&lt;ol&gt;
+  &lt;li&gt;Paris&lt;/li&gt;
+  &lt;li&gt;Rome&lt;/li&gt;
+  &lt;li&gt;Oslo&lt;/li&gt;
+&lt;/ol&gt;
+&lt;a href="#"&gt;Read more&lt;/a&gt;</textarea></div>
+  <div class="col-lg-6"><p class="form-label small mb-1">Result</p><iframe id="livePreview" class="live-preview" title="Live HTML preview" sandbox=""></iframe></div>
+</div></div>
+<details class="how" open><summary>How this demo works</summary><p>Every time you type, JavaScript copies the text from the box into the <code>srcdoc</code> of an <code>&lt;iframe&gt;</code>, and the browser renders it as a normal page. The iframe has an empty <code>sandbox</code> attribute, so whatever you type cannot run scripts or affect this page. Try deleting a closing tag, changing <code>&lt;ol&gt;</code> to <code>&lt;ul&gt;</code>, or adding an <code>&lt;h3&gt;</code> and watch the structure change.</p></details></section>
+
+<section class="block"><h2>Forms and built-in validation</h2><p>HTML can check input on its own using attributes such as <code>required</code>, <code>type="email"</code>, <code>min</code>, <code>max</code> and <code>pattern</code>. No JavaScript is needed for the checks.</p><div class="demo"><h3>Try it: a form that checks itself</h3>
+<form id="htmlForm" class="row g-2">
+  <div class="col-md-6"><label for="hEmail" class="form-label small mb-1">Email (type="email", required)</label>
+    <input id="hEmail" type="email" class="form-control" required placeholder="you@example.com"></div>
+  <div class="col-md-6"><label for="hCode" class="form-label small mb-1">Course code (CET and three digits)</label>
+    <input id="hCode" class="form-control" pattern="CET[0-9]{3}" required placeholder="CET138" title="Format: CET then three digits"></div>
+  <div class="col-md-6"><label for="hYear" class="form-label small mb-1">Year of study (1 to 4)</label>
+    <input id="hYear" type="number" class="form-control" min="1" max="4" required></div>
+  <div class="col-md-6"><label for="hLayer" class="form-label small mb-1">Favourite layer</label>
+    <select id="hLayer" class="form-select" required><option value="">Choose...</option><option>Front end</option><option>Back end</option><option>Database</option></select></div>
+  <div class="col-12"><button class="btn btn-accent">Check form</button> <span id="htmlFormMsg" class="ms-2 small" aria-live="polite"></span></div>
+</form></div>
+<details class="how" open><summary>How this demo works</summary><p>The browser blocks the submit and shows its own message when a rule fails. JavaScript only prints the success text once <code>form.checkValidity()</code> returns true.</p></details></section>
+
+<section class="block">
+  <h2>Accessibility basics</h2>
+  <ul>
+    <li><strong>Alt text.</strong> Every meaningful image needs an <code>alt</code> attribute that describes it. Decorative images use <code>alt=""</code>.</li>
+    <li><strong>Labels.</strong> Connect each input to a <code>&lt;label&gt;</code> using matching <code>for</code> and <code>id</code> values.</li>
+    <li><strong>Headings in order.</strong> One <code>&lt;h1&gt;</code>, then <code>&lt;h2&gt;</code>, then <code>&lt;h3&gt;</code>. Do not skip levels for looks.</li>
+    <li><strong>Language.</strong> Set <code>lang="en"</code> on the <code>&lt;html&gt;</code> tag so screen readers pronounce words correctly.</li>
+    <li><strong>Link text.</strong> Write "Read the CSS page", not "click here".</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>Using <code>&lt;div&gt;</code> for everything when a semantic element exists.</li>
+    <li>Forgetting to close tags, which can change how the DOM is built.</li>
+    <li>Using headings only to make text bigger. That is a job for CSS.</li>
+    <li>Leaving out <code>alt</code> text.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>More examples</h2>
+  <h3>A navigation menu</h3><pre class="code"><code>&lt;nav aria-label="Main"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="about.html"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contact.html"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+  <p>A navigation menu is a list of links. Using <code>&lt;ul&gt;</code> inside <code>&lt;nav&gt;</code> lets screen readers announce "list of 3 items".</p>
+  <h3>A contact form</h3><pre class="code"><code>&lt;form action="/contact" method="post"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" name="name" type="text" required&gt;
+
+  &lt;label for="msg"&gt;Message&lt;/label&gt;
+  &lt;textarea id="msg" name="msg" rows="4" required&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <p><code>action</code> is where the data is sent. <code>method</code> is how (<code>post</code> hides the data in the request body, <code>get</code> puts it in the URL). <code>name</code> is the label the server sees.</p>
+  <h3>An image with a caption</h3><pre class="code"><code>&lt;figure&gt;
+  &lt;img src="stack.png" alt="Diagram showing browser, server and database" width="400" height="200"&gt;
+  &lt;figcaption&gt;The three layers of a web application.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+  <h3>Links: three kinds</h3><pre class="code"><code>&lt;a href="css.html"&gt;Another page on my site (relative link)&lt;/a&gt;
+&lt;a href="https://developer.mozilla.org/"&gt;Another website (absolute link)&lt;/a&gt;
+&lt;a href="#top"&gt;A place on this same page (anchor link)&lt;/a&gt;</code></pre>
+</section>
+
+<section class="block">
+  <h2>Useful input types</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Type</th><th>Example</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>text</code></td><td><code>&lt;input type="text"&gt;</code></td><td>One line of text</td></tr>
+      <tr><td><code>email</code></td><td><code>&lt;input type="email"&gt;</code></td><td>Checks for an @ address and shows an email keyboard on phones</td></tr>
+      <tr><td><code>password</code></td><td><code>&lt;input type="password"&gt;</code></td><td>Hides the characters</td></tr>
+      <tr><td><code>number</code></td><td><code>&lt;input type="number" min="1" max="4"&gt;</code></td><td>Numbers only, with limits</td></tr>
+      <tr><td><code>date</code></td><td><code>&lt;input type="date"&gt;</code></td><td>A date picker</td></tr>
+      <tr><td><code>checkbox</code></td><td><code>&lt;input type="checkbox"&gt;</code></td><td>Yes or no</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Tag, element and attribute</h3><p>A <strong>tag</strong> is the part in angle brackets, like <code>&lt;p&gt;</code>. An <strong>element</strong> is the opening tag, content and closing tag together. An <strong>attribute</strong> adds information, like <code>href</code> in <code>&lt;a href="..."&gt;</code>.</p></div></div><div class="col-md-6"><div class="note"><h3>Block and inline</h3><p><strong>Block</strong> elements start on a new line and fill the width, such as <code>&lt;p&gt;</code> and <code>&lt;div&gt;</code>. <strong>Inline</strong> elements sit inside a line of text, such as <code>&lt;a&gt;</code> and <code>&lt;strong&gt;</code>.</p></div></div><div class="col-md-6"><div class="note"><h3>Semantic</h3><p>Describing meaning rather than looks. Example: <code>&lt;footer&gt;</code> says what the content is; <code>&lt;div class="bottom"&gt;</code> says nothing.</p></div></div><div class="col-md-6"><div class="note"><h3>Void element</h3><p>An element with no content and no closing tag. Example: <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code> and <code>&lt;input&gt;</code>.</p></div></div></div></section>
+<section class="block"><h2>My reflection</h2><div class="note"><p>I wanted this page to show that HTML describes meaning, not looks. In the page map you click a part of the page and it explains that element. The live editor shows your code as a page as you type, and the form checks itself using only HTML attributes. The hardest decision is choosing the right element when two would look the same. Next, I would test the pages with a screen reader.</p></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>What is the DOM?</summary><p>A tree of objects the browser builds from the HTML. CSS and JavaScript work with this tree.</p></details><details class="qa"><summary>Why use &lt;nav&gt; instead of a plain &lt;div&gt;?</summary><p>It tells browsers, search engines and screen readers that the content is navigation.</p></details><details class="qa"><summary>Which attribute makes a form field compulsory?</summary><p><code>required</code>.</p></details><details class="qa"><summary>What is alt text for?</summary><p>It describes an image to screen reader users and is shown if the image fails to load.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="fullstack.html"><small>Previous</small><span>Full stack</span></a><a class="pager-link text-end" href="css.html"><small>Next</small><span>CSS</span></a></nav>
+</main>
+<footer class="site-foot"><div class="container">&copy; 2026 Priya Baral. CET138 Full Stack Development, Assessment 1.</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

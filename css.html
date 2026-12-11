@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS | Priya Baral, CET138 ePortfolio</title>
+  <meta name="description" content="CET138 Full Stack Development ePortfolio by Priya Baral: CSS">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-css">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-lg container">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul>
+    </div>
+  </nav>
+</header>
+<div class="page-head"><div class="container"><h1>CSS</h1><p class="lead">Layout and style: the box model, Flexbox, Grid, variables and responsive design.</p></div></div>
+<main id="main" class="container page-body">
+
+<section class="defbox">
+  <h2>Definition</h2>
+  <dl>
+    <dt>Formal definition</dt><dd>CSS (Cascading Style Sheets) is a style sheet language that describes the presentation of an HTML document, including colours, fonts, spacing and layout.</dd>
+    <dt>In plain words</dt><dd>CSS tells the browser how things should <em>look</em> and where they should go.</dd>
+    <dt>Real-life comparison</dt><dd>The paint, furniture and room layout in the house. The same rooms can look completely different with different CSS.</dd>
+  </dl>
+</section>
+<section class="block">
+  <h2>What it is</h2>
+  <p>CSS (Cascading Style Sheets) controls how HTML <strong>looks and is laid out</strong>. A rule has a <em>selector</em> (which elements) and <em>declarations</em> (what to change).</p><pre class="code "><code>h1 {                 /* selector */
+  color: #14213d;    /* property: value; */
+  font-size: 2rem;
+}</code></pre>
+  <h3>Three ways to add CSS</h3>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Way</th><th>Example</th><th>When to use it</th></tr></thead>
+    <tbody>
+      <tr><td>External file</td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td>Almost always. One file styles many pages.</td></tr>
+      <tr><td>Internal</td><td><code>&lt;style&gt;...&lt;/style&gt;</code> in the head</td><td>Quick tests or a single page.</td></tr>
+      <tr><td>Inline</td><td><code>style="color: red"</code></td><td>Avoid. It is hard to override and to maintain.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>Selectors and the cascade</h2>
+  <p>When two rules clash, the browser picks a winner using importance, then <strong>specificity</strong>, then source order (the later rule wins a tie).</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Selector</th><th>Matches</th><th>Specificity (ID, class, element)</th></tr></thead>
+    <tbody>
+      <tr><td><code>p</code></td><td>Every paragraph</td><td>0, 0, 1</td></tr>
+      <tr><td><code>.card</code></td><td>Elements with class "card"</td><td>0, 1, 0</td></tr>
+      <tr><td><code>.card p</code></td><td>Paragraphs inside a card</td><td>0, 1, 1</td></tr>
+      <tr><td><code>#hero</code></td><td>The element with id "hero"</td><td>1, 0, 0</td></tr>
+      <tr><td><code>ul &gt; li</code></td><td>List items directly inside a list</td><td>0, 0, 2</td></tr>
+      <tr><td><code>a:hover</code></td><td>A link while the mouse is over it</td><td>0, 1, 1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>The box model</h2>
+  <p>Every element is a box. From the inside out: <strong>content</strong>, <strong>padding</strong>, <strong>border</strong>, <strong>margin</strong>. Padding is space inside the border. Margin is space outside it.</p>
+<div class="demo"><h3>Try it: the box model</h3>
+<div class="row g-3">
+  <div class="col-md-5">
+    <label class="form-label small mb-0" for="bmMargin">Margin: <b id="bmMarginV">20</b>px</label>
+    <input id="bmMargin" type="range" class="form-range" min="0" max="40" value="20">
+    <label class="form-label small mb-0" for="bmBorder">Border: <b id="bmBorderV">6</b>px</label>
+    <input id="bmBorder" type="range" class="form-range" min="0" max="20" value="6">
+    <label class="form-label small mb-0" for="bmPadding">Padding: <b id="bmPaddingV">20</b>px</label>
+    <input id="bmPadding" type="range" class="form-range" min="0" max="40" value="20">
+    <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" id="bmSizing" role="switch"><label class="form-check-label small" for="bmSizing">box-sizing: border-box</label></div>
+  </div>
+  <div class="col-md-7"><div class="bm-stage"><div id="bmBox" class="bm-box">content<br>160px wide</div></div>
+    <p id="bmTotal" class="small mt-2 mb-0"></p></div>
+</div>
+<pre class="code mt-3 mb-0"><code id="bmCode"></code></pre></div>
+<details class="how" open><summary>How this demo works</summary><p>The sliders write values into the box's inline style. With <code>content-box</code> (the default) the width excludes padding and border, so the total grows. With <code>border-box</code> the width includes them, which makes layouts easier to predict. Most projects start with <code>*, *::before, *::after { box-sizing: border-box; }</code>.</p></details>
+</section>
+
+<section class="block">
+  <h2>Flexbox and Grid</h2>
+  <p><strong>Flexbox</strong> lays items out in one direction, a row or a column. <strong>Grid</strong> handles rows and columns together. Use Flexbox for things like a navigation bar and Grid for a page or gallery layout.</p>
+<div class="demo"><h3>Try it: Flexbox controls</h3>
+<div class="row g-2 mb-2">
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="fxDir">flex-direction</label><select id="fxDir" class="form-select form-select-sm"><option>row</option><option>column</option><option>row-reverse</option></select></div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="fxJust">justify-content</label><select id="fxJust" class="form-select form-select-sm"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option></select></div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="fxAlign">align-items</label><select id="fxAlign" class="form-select form-select-sm"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option></select></div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="fxGap">gap: <b id="fxGapV">8</b>px</label><input id="fxGap" type="range" class="form-range" min="0" max="30" value="8"></div>
+</div>
+<div id="fxBox" class="fx-box"><div>1</div><div>2</div><div>3</div></div>
+<pre class="code mt-2 mb-0"><code id="fxCode"></code></pre></div>
+<details class="how" open><summary>How this demo works</summary><p>Each control changes one Flexbox property on the grey container. <code>flex-direction</code> sets the main axis (row or column). <code>justify-content</code> spreads the items along that main axis. <code>align-items</code> positions them on the cross axis, which is the other direction. <code>gap</code> adds space between items. JavaScript writes the chosen values into the container's style and prints the matching CSS underneath, so you can see exactly what to type in a stylesheet. Try <code>column</code> and watch justify-content and align-items swap their directions.</p></details>
+  <h3>A responsive Grid gallery</h3><pre class="code "><code>.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+}</code></pre>
+  <div class="grid-demo"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div>
+  <p class="small mt-2">Resize the window. The boxes re-flow by themselves, with no media query.</p>
+  <details class="how" open><summary>How this demo works</summary><p><code>repeat(auto-fit, minmax(90px, 1fr))</code> means: make as many columns as fit, each at least 90px wide, and share the spare space equally. When the window shrinks, a column no longer fits, so the browser drops an item onto a new row. That is why the layout is responsive without a media query.</p></details>
+</section>
+
+<section class="block">
+  <h2>Custom properties (CSS variables)</h2>
+  <p>Store a value once, use it everywhere. Change the variable and everything that uses it updates.</p>
+<div class="demo"><h3>Try it: change one variable</h3>
+<div id="varDemo">
+  <div class="d-flex flex-wrap gap-2 mb-3" id="swatches" role="group" aria-label="Accent colour">
+    <button class="swatch" style="--c:#c4411d" data-c="#c4411d" aria-label="Orange"></button>
+    <button class="swatch" style="--c:#0f766e" data-c="#0f766e" aria-label="Teal"></button>
+    <button class="swatch" style="--c:#6a4c93" data-c="#6a4c93" aria-label="Purple"></button>
+    <button class="swatch" style="--c:#1d6fb8" data-c="#1d6fb8" aria-label="Blue"></button>
+  </div>
+  <div class="var-card"><h4>Sample card</h4><p>The border, heading and button all use <code>var(--demo-accent)</code>.</p><span class="var-btn">Button</span></div>
+</div>
+<pre class="code mt-2 mb-0"><code>.var-card { --demo-accent: #c4411d; border-left: 6px solid var(--demo-accent); }
+.var-card h4 { color: var(--demo-accent); }
+.var-btn { background: var(--demo-accent); }</code></pre></div>
+<details class="how" open><summary>How this demo works</summary><p>The card, heading and button all read the same variable, <code>--demo-accent</code>. Clicking a swatch runs one line of JavaScript, <code>setProperty("--demo-accent", colour)</code>, which changes the variable's value on the container. Every rule that uses <code>var(--demo-accent)</code> updates at once, so the colour is changed in one place instead of three.</p></details>
+</section>
+
+<section class="block">
+  <h2>Responsive design with media queries</h2>
+  <p>A media query applies rules only when a condition is true, such as the screen being wide enough. Write the small-screen styles first, then add changes for larger screens. This is called <strong>mobile first</strong>.</p><pre class="code "><code>.layout { display: block; }          /* phones: one column */
+
+@media (min-width: 768px) {
+  .layout { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
+}</code></pre>
+<div class="demo"><h3>Try it: resize the window</h3>
+<div id="mqDemo" class="mq-demo" role="status"><strong id="mqState">Mobile layout</strong><span id="mqWidth"></span></div>
+<pre class="code mt-2 mb-0"><code>.mq-demo { background: #fdecea; }                      /* phones */
+@media (min-width: 576px) { .mq-demo { background: #fff4d6; } }   /* tablets */
+@media (min-width: 992px) { .mq-demo { background: #e1f3e8; } }   /* desktops */</code></pre></div>
+<details class="how" open><summary>How this demo works</summary><p>The coloured bar starts with the mobile style. Each <code>min-width</code> media query overrides it once the window is wide enough, so the colour changes at 576px and again at 992px. This is mobile first: the base rule is for small screens and larger screens add to it. A small script reads the window width and prints it, so you can see which rule applies. Drag the window edge, or rotate your phone, and watch it change.</p></details>
+</section>
+
+<section class="block">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>Using <code>!important</code> to win a specificity fight instead of simplifying the selector.</li>
+    <li>Forgetting that padding and border add to the width unless <code>border-box</code> is set.</li>
+    <li>Fixing widths in pixels, which breaks on small screens. Prefer <code>max-width</code>, <code>%</code> and <code>rem</code>.</li>
+    <li>Repeating the same colour everywhere instead of using a variable.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>More examples</h2>
+  <h3>A button with a hover effect</h3><pre class="code"><code>.btn-demo {
+  background: #0f766e;
+  color: white;
+  padding: .6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+}
+.btn-demo:hover { background: #0b5953; }   /* changes when the mouse is over it */</code></pre>
+  <p><code>:hover</code> is a <strong>pseudo-class</strong>. It selects an element only while it is in a certain state.</p>
+  <h3>Centring a box</h3><pre class="code"><code>/* horizontally, with a width */
+.box { width: 300px; margin: 0 auto; }
+
+/* both ways, with Flexbox */
+.parent { display: flex; justify-content: center; align-items: center; min-height: 100vh; }</code></pre>
+  <h3>A simple card</h3><pre class="code"><code>.card {
+  border: 1px solid #dde3ec;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  background: white;
+}</code></pre>
+</section>
+
+<section class="block">
+  <h2>Colours and units</h2>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="table-responsive"><table class="table">
+      <thead><tr><th>Colour format</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Name</td><td><code>teal</code></td></tr>
+        <tr><td>Hex</td><td><code>#0f766e</code></td></tr>
+        <tr><td>RGB</td><td><code>rgb(15, 118, 110)</code></td></tr>
+        <tr><td>HSL</td><td><code>hsl(176, 78%, 26%)</code></td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="col-lg-6"><div class="table-responsive"><table class="table">
+      <thead><tr><th>Unit</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>px</code></td><td>A fixed pixel size</td></tr>
+        <tr><td><code>rem</code></td><td>Relative to the page's base font size (usually 16px)</td></tr>
+        <tr><td><code>%</code></td><td>A share of the parent's size</td></tr>
+        <tr><td><code>vw</code> / <code>vh</code></td><td>1% of the window width / height</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Property and value</h3><p>A <strong>property</strong> is what you change; a <strong>value</strong> is what you change it to. Example: in <code>color: red;</code>, <code>color</code> is the property and <code>red</code> is the value.</p></div></div><div class="col-md-6"><div class="note"><h3>Class and id</h3><p>A <strong>class</strong> (<code>.card</code>) can be used on many elements. An <strong>id</strong> (<code>#hero</code>) must be unique on the page. Prefer classes for styling.</p></div></div><div class="col-md-6"><div class="note"><h3>Pseudo-class</h3><p>A selector for an element's state. Examples: <code>:hover</code>, <code>:focus</code>, <code>:first-child</code>.</p></div></div><div class="col-md-6"><div class="note"><h3>Inheritance</h3><p>Some properties pass down to children. Example: setting <code>color</code> on <code>body</code> colours all text inside it, unless a rule overrides it.</p></div></div></div></section>
+<section class="block"><h2>My reflection</h2><div class="note"><p>I made the CSS demos so you can change them yourself, because moving a slider shows the box model more clearly than reading about it. I start with <code>border-box</code>, because padding makes a box larger if you don't use it. I load my own <code>style.css</code> after Bootstrap so my rules override Bootstrap's. Next, I would try some other screen sizes.</p></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>Which wins: <code>.card p</code> or <code>p</code>?</summary><p><code>.card p</code>, because its specificity (0, 1, 1) is higher than <code>p</code> (0, 0, 1).</p></details><details class="qa"><summary>What is the difference between padding and margin?</summary><p>Padding is space inside the border. Margin is space outside it.</p></details><details class="qa"><summary>When would I choose Flexbox over Grid?</summary><p>Flexbox suits a single row or column, such as a nav bar. Grid suits layouts with rows and columns.</p></details><details class="qa"><summary>What does mobile first mean?</summary><p>Write styles for small screens first, then use <code>min-width</code> media queries to add changes for larger screens.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="html.html"><small>Previous</small><span>HTML</span></a><a class="pager-link text-end" href="bootstrap.html"><small>Next</small><span>Bootstrap</span></a></nav>
+</main>
+<footer class="site-foot"><div class="container">&copy; 2026 Priya Baral. CET138 Full Stack Development, Assessment 1.</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
